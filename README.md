@@ -72,8 +72,8 @@ Replacing only the anomalous measured $S_a$ values in Runs 7 & 8 (`20.101` & `3.
 
 ```powershell
 # 1. Clone and enter repository
-git clone https://github.com/samdwivedi/CNC-Ti6Al4V-Physics-Guided-ML.git
-cd CNC-Ti6Al4V-Physics-Guided-ML
+git clone https://github.com/samdwivedi/Ti6Al4V-Physics-Guided-CNC-Framework.git
+cd Ti6Al4V-Physics-Guided-CNC-Framework
 
 # 2. Create and activate virtual environment
 python -m venv .venv

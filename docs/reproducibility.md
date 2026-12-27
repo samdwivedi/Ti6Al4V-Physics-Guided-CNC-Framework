@@ -2,8 +2,8 @@
 
 ## 1. Environment Setup (Windows PowerShell)
 ```powershell
-git clone https://github.com/samdwivedi/CNC-Ti6Al4V-Physics-Guided-ML.git
-cd CNC-Ti6Al4V-Physics-Guided-ML
+git clone https://github.com/samdwivedi/Ti6Al4V-Physics-Guided-CNC-Framework.git
+cd Ti6Al4V-Physics-Guided-CNC-Framework
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
