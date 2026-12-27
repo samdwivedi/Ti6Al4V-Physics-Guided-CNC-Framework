@@ -1,4 +1,4 @@
-# Physics-Guided Machine Learning for Tool-Wear Prediction in CNC Turning of Ti-6Al-4V
+# A Physics-Guided Intelligent Framework for Multi-Response Prediction and Adaptive Optimization in CNC Turning of Ti-6Al-4V
 
 [![Python 3.10+](https://img.shields.io/badge/python-3.10%2B-blue.svg)](https://www.python.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
@@ -128,7 +128,7 @@ CNC-Ti6Al4V-Physics-Guided-ML/
 ```bibtex
 @techreport{dwivedi2026ti6al4v,
   author      = {Sameer Dwivedi},
-  title       = {Physics-Guided Machine Learning Models for Predicting Tool Wear in CNC Turning of Ti-6Al-4V},
+  title       = {A Physics-Guided Intelligent Framework for Multi-Response Prediction and Adaptive Optimization in CNC Turning of Ti-6Al-4V},
   institution = {Department of Mechanical Engineering, IIITDM Kurnool},
   year        = {2026},
   note        = {B.Tech Project Report supervised by Dr. Akhtar Khan}

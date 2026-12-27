@@ -5,7 +5,7 @@ build-backend = "setuptools.build_meta"
 [project]
 name = "cnc-ti6al4v-physics-guided-ml"
 version = "1.0.0"
-description = "Physics-Guided Machine Learning Models for Predicting Tool Wear in CNC Turning of Ti-6Al-4V"
+description = "A Physics-Guided Intelligent Framework for Multi-Response Prediction and Adaptive Optimization in CNC Turning of Ti-6Al-4V"
 readme = "README.md"
 license = {text = "MIT"}
 requires-python = ">=3.10"

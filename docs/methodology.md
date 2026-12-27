@@ -1,4 +1,4 @@
-# Methodology — Sensor-Light Physics-Guided ML for Ti-6Al-4V Dry CNC Turning
+# Methodology — A Physics-Guided Intelligent Framework for Multi-Response Prediction and Adaptive Optimization in CNC Turning of Ti-6Al-4V
 
 ## 1. End-to-End Pipeline
 1. **Experimental Acquisition & Audit**: 20-run rotatable Central Composite Design (CCD) on Ti-6Al-4V Grade 5 (`Original_Data_Unchanged` sheet). All 20 observations, including unusual surface-roughness Runs 7 and 8, are preserved verbatim for primary modeling.

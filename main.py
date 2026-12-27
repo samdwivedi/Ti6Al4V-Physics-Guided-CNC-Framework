@@ -213,7 +213,7 @@ def run_pipeline(stage: str = "all") -> None:
 
 
 def main() -> None:
-    parser = argparse.ArgumentParser(description="Ti-6Al-4V Physics-Guided ML Research Pipeline")
+    parser = argparse.ArgumentParser(description="A Physics-Guided Intelligent Framework for Multi-Response Prediction and Adaptive Optimization in CNC Turning of Ti-6Al-4V")
     parser.add_argument(
         "--stage",
         default="all",

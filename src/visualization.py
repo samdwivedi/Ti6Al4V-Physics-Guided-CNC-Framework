@@ -549,8 +549,8 @@ def plot_architecture_diagram(out_path: Path, dpi: int = 300) -> Path:
         ax.annotate("", xy=(x_end, 1.9), xytext=(x_start, 1.9),
                     arrowprops=dict(arrowstyle="-|>", color="black", lw=1.6))
 
-    ax.text(6.1, 3.18, "Physics-Guided ML Pipeline for Ti-6Al-4V Dry CNC Turning (Sensor-Light, Reproducible Architecture)",
-            ha="center", va="center", fontsize=11.0, fontweight="bold", color=NAVY)
+    ax.text(6.1, 3.18, "A Physics-Guided Intelligent Framework for Multi-Response Prediction and Adaptive Optimization in CNC Turning of Ti-6Al-4V",
+            ha="center", va="center", fontsize=9.6, fontweight="bold", color=NAVY)
     ax.text(6.1, 0.45, "Human-in-the-Loop Feedback: Physical CNC Verification Required Before Any Shop-Floor Parameter Update",
             ha="center", va="center", fontsize=8.5, style="italic", color=SLATE)
 
