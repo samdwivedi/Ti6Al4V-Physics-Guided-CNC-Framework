@@ -118,7 +118,7 @@ def plot_eda_dashboard(df: pd.DataFrame, out_path: Path, dpi: int = 300) -> Path
 
 
 def plot_distributions_and_boxplots(df: pd.DataFrame, out_path: Path, dpi: int = 300) -> Path:
-    """Histograms and box plots for primary and additional responses."""
+    """Histograms for primary and additional responses across all 20 CCD runs."""
     configure_style(dpi)
     targets = [
         ("VB", "Flank Wear, $V_B$ (µm)", NAVY),
@@ -140,7 +140,7 @@ def plot_distributions_and_boxplots(df: pd.DataFrame, out_path: Path, dpi: int =
         ax.set_ylabel("Count")
         ax.legend(fontsize=7.5, frameon=True, facecolor="white")
         ax.grid(alpha=0.25, linestyle="--", axis="y")
-    fig.suptitle("Response Variable Distributions Across All 20 Original CCD Runs", fontsize=11.5, fontweight="bold", y=1.02)
+    fig.suptitle("Response Variable Distributions Across All 20 CCD Runs", fontsize=11.5, fontweight="bold", y=1.02)
     out_path.parent.mkdir(parents=True, exist_ok=True)
     fig.savefig(out_path, dpi=dpi, bbox_inches="tight")
     plt.close(fig)
@@ -186,8 +186,8 @@ def plot_correlation_matrices(df: pd.DataFrame, out_path: Path, dpi: int = 300) 
     return out_path
 
 
-def plot_ccd_and_run78(df: pd.DataFrame, out_path: Path, dpi: int = 300) -> Path:
-    """3D rotatable CCD geometry + Run 7 & Run 8 surface-roughness investigation."""
+def plot_ccd_design_and_responses(df: pd.DataFrame, out_path: Path, dpi: int = 300) -> Path:
+    """3D rotatable CCD geometry + VB vs MRR experimental trade-off map."""
     configure_style(dpi)
     fig = plt.figure(figsize=(11.2, 4.8))
     ax1 = fig.add_subplot(1, 2, 1, projection="3d")
@@ -206,20 +206,16 @@ def plot_ccd_and_run78(df: pd.DataFrame, out_path: Path, dpi: int = 300) -> Path
     ax1.legend(loc="upper left", fontsize=7.6)
 
     ax2 = fig.add_subplot(1, 2, 2)
-    normal = df[~df["RunOrder"].isin([7, 8])]
-    anom = df[df["RunOrder"].isin([7, 8])]
-    ax2.scatter(normal["Ra"], normal["Sa"], color=TEAL, s=60, edgecolor="black", label="Other 18 Runs")
-    ax2.scatter(anom["Ra"], anom["Sa"], color=CORAL, marker="D", s=85, edgecolor="black", zorder=5, label="Runs 7 & 8 (Unusual)")
-    for _, row in anom.iterrows():
-        ax2.annotate(
-            f"Run {int(row['RunOrder'])}\n(Ra={row['Ra']:.2f}, Sa={row['Sa']:.2f})",
-            (row["Ra"], row["Sa"]), textcoords="offset points", xytext=(8, -6),
-            fontsize=8, fontweight="bold", color=CORAL,
-        )
-    ax2.set_title("(b) Run 7 & Run 8 Roughness Audit ($S_a$ vs. $R_a$, Original)")
-    ax2.set_xlabel("Profile Roughness, $R_a$ (µm)")
-    ax2.set_ylabel("Areal Roughness, $S_a$ (µm)")
-    ax2.legend(frameon=True, facecolor="white")
+    sc = ax2.scatter(df["MRR"], df["VB"], c=df["Ra"], cmap="viridis", s=68, edgecolor="black", linewidth=0.6, zorder=4)
+    for _, row in df.iterrows():
+        if row["VB"] > 100 or row["MRR"] > 380:
+            ax2.annotate(f"#{int(row['RunOrder'])}", (row["MRR"], row["VB"]),
+                         textcoords="offset points", xytext=(5, 3), fontsize=7.8)
+    cbar = plt.colorbar(sc, ax=ax2)
+    cbar.set_label("Surface Roughness, $R_a$ (µm)")
+    ax2.set_title("(b) Experimental $V_B$ vs. MRR Colored by $R_a$")
+    ax2.set_xlabel("Material Removal Rate, MRR ($\\mathrm{mm^3/s}$)")
+    ax2.set_ylabel("Flank Wear, $V_B$ (µm)")
     ax2.grid(alpha=0.25, linestyle="--")
 
     out_path.parent.mkdir(parents=True, exist_ok=True)
@@ -433,14 +429,14 @@ def plot_ppo_optimization(
     out_path: Path,
     dpi: int = 300,
 ) -> Path:
-    """PPO reward convergence curve and surrogate Pareto-optimal trade-off front."""
+    """Actor-Critic PPO reward convergence curve and surrogate Pareto-optimal trade-off front."""
     configure_style(dpi)
     fig, axes = plt.subplots(1, 2, figsize=(10.8, 4.4))
     plt.subplots_adjust(wspace=0.28)
 
     axes[0].plot(history_df["episode"], history_df["mean_reward"], color=TEAL, alpha=0.35, linewidth=0.9, label="Episodic Reward")
     axes[0].plot(history_df["episode"], history_df["reward_ma20"], color=NAVY, linewidth=2.0, label="20-Episode Moving Avg.")
-    axes[0].set_title("(a) PPO Policy Convergence Curve")
+    axes[0].set_title("(a) Actor-Critic PPO (GAE) Convergence")
     axes[0].set_xlabel("Training Episode")
     axes[0].set_ylabel("Multi-Objective Reward ($r_t$)")
     axes[0].legend(frameon=True, facecolor="white", loc="lower right")
@@ -467,59 +463,6 @@ def plot_ppo_optimization(
     return out_path
 
 
-def plot_sa_sensitivity(
-    df_comp: pd.DataFrame,
-    sa_orig_metrics: Dict[str, Dict[str, float]],
-    sa_est_metrics: Dict[str, Dict[str, float]],
-    out_path: Path,
-    dpi: int = 300,
-) -> Path:
-    """Compare Original Measured Sa vs. Trend-Estimated Sa (Runs 7 & 8) distributions & LOOCV RMSE."""
-    configure_style(dpi)
-    fig, axes = plt.subplots(1, 2, figsize=(11.2, 4.5))
-    plt.subplots_adjust(wspace=0.28)
-
-    # (a) Run-by-run Sa profile
-    ax = axes[0]
-    runs = df_comp["RunOrder"].values
-    ax.plot(runs, df_comp["Sa_original_measured"], "ko-", linewidth=1.5, markersize=5, label="Original Measured $S_a$")
-    ax.plot(runs, df_comp["Sa_trend_estimate_NOT_MEASURED"], "s--", color=TEAL, linewidth=1.5, markersize=5, label="Trend-Estimated Scenario (Runs 7 & 8)")
-    ax.scatter([7, 8], df_comp.loc[df_comp["RunOrder"].isin([7, 8]), "Sa_original_measured"],
-               color=CORAL, s=90, zorder=5, edgecolor="black", label="Measured Runs 7 & 8")
-    ax.set_title("(a) $S_a$ Profile: Measured vs. Trend-Estimated Scenario")
-    ax.set_xlabel("CCD Run Order")
-    ax.set_ylabel("Areal Roughness, $S_a$ (µm)")
-    ax.set_xticks(runs)
-    ax.legend(frameon=True, facecolor="white", fontsize=7.8)
-    ax.grid(alpha=0.25, linestyle="--")
-
-    # (b) LOOCV RMSE comparison
-    ax = axes[1]
-    models = ["SVR", "Random Forest", "LSBoost", "PISRE-NF", "PINN"]
-    x = np.arange(len(models))
-    w = 0.36
-    r_orig = [sa_orig_metrics[m]["RMSE"] for m in models]
-    r_est = [sa_est_metrics[m]["RMSE"] for m in models]
-    b1 = ax.bar(x - w / 2, r_orig, width=w, color=CORAL, edgecolor="black", label="Original Measured $S_a$")
-    b2 = ax.bar(x + w / 2, r_est, width=w, color=NAVY, edgecolor="black", label="Trend-Estimated $S_a$ (NOT Measured)")
-    for b, v in zip(b1, r_orig):
-        ax.text(b.get_x() + b.get_width() / 2, v + 0.12, f"{v:.2f}", ha="center", va="bottom", fontsize=7.5)
-    for b, v in zip(b2, r_est):
-        ax.text(b.get_x() + b.get_width() / 2, v + 0.12, f"{v:.2f}", ha="center", va="bottom", fontsize=7.5)
-    ax.set_xticks(x)
-    ax.set_xticklabels(models, rotation=14)
-    ax.set_title("(b) $S_a$ LOOCV RMSE Sensitivity Comparison")
-    ax.set_ylabel("LOOCV RMSE (µm)")
-    ax.set_ylim(0, max(r_orig + r_est) * 1.22)
-    ax.legend(frameon=True, facecolor="white", fontsize=7.8)
-    ax.grid(alpha=0.25, linestyle="--", axis="y")
-
-    out_path.parent.mkdir(parents=True, exist_ok=True)
-    fig.savefig(out_path, dpi=dpi, bbox_inches="tight")
-    plt.close(fig)
-    return out_path
-
-
 def plot_architecture_diagram(out_path: Path, dpi: int = 300) -> Path:
     """Clean horizontal research pipeline architecture diagram for README and docs."""
     configure_style(dpi)
@@ -529,10 +472,10 @@ def plot_architecture_diagram(out_path: Path, dpi: int = 300) -> Path:
     ax.axis("off")
 
     boxes = [
-        (0.3, 1.15, 2.0, 1.5, NAVY, "1. CCD Dataset\n& Audit", "20-Run Ti-6Al-4V\nOriginal Unchanged\n+ Sa Sensitivity"),
+        (0.3, 1.15, 2.0, 1.5, NAVY, "1. CCD Dataset\n& Audit", "20-Run Ti-6Al-4V\nDry Turning\nZero Missing Data"),
         (2.7, 1.15, 2.0, 1.5, TEAL, "2. Physics Features", "N, tc, MRR\nRa_th, A_chip,\nI_Vf, MRR_idx"),
         (5.1, 1.15, 2.1, 1.5, "#264653", "3. 5 ML Models\n(Strict LOOCV)", "PINN, PISRE-NF,\nSVR, RF, LSBoost\nZero Leakage"),
-        (7.6, 1.15, 1.9, 1.5, GOLD, "4. Exact SHAP\n& PPO Surrogate", "2^4 Coalitions\n400-Ep PPO +\nPareto Front"),
+        (7.6, 1.15, 1.9, 1.5, GOLD, "4. Exact SHAP &\nActor-Critic PPO", "2^4 Coalitions\nGAE (400 Eps) +\nPareto Front"),
         (9.9, 1.15, 2.0, 1.5, CORAL, "5. Qwen2.5-7B\nHITL Gate", "JSON Advisory\nAccept/Modify/Reject\nNo Auto G-Code"),
     ]
 

@@ -9,10 +9,12 @@ Adapted from Maciel et al. (2026) and documented in Report Section 4.3.2 (Eqs. 4
 
 from __future__ import annotations
 
+from typing import Any, Dict
+
 import numpy as np
 from scipy.spatial.distance import cdist
 
-from src.physics_features import build_physics_features
+from src.physics_features import PHYSICS_FEATURE_NAMES, build_physics_features
 
 
 class PISRENF:
@@ -84,3 +86,43 @@ class PISRENF:
             wA = (1.0 / vA) / (1.0 / vA + 1.0 / vC)
             preds[i] = wA * pA[i] + (1.0 - wA) * pC[i]
         return preds
+
+    def export_symbolic_expressions(self, target_name: str = "y") -> Dict[str, Any]:
+        """Return human-readable symbolic formulas and fitted coefficients for Branch A and Branch C."""
+        if not hasattr(self, "theta_A") or not hasattr(self, "w_C"):
+            raise RuntimeError("PISRENF model must be fitted before exporting symbolic expressions.")
+
+        c0 = float(np.exp(self.theta_A[0]))
+        a_vc, a_f, a_ap, a_tc = [float(x) for x in self.theta_A[1:5]]
+        branch_a_formula = (
+            f"{target_name}_A = {c0:.4f} * Vc^({a_vc:+.4f}) * f^({a_f:+.4f}) "
+            f"* ap^({a_ap:+.4f}) * tc^({a_tc:+.4f})"
+        )
+
+        terms = [f"{float(self.w_C[0]):+.4f}"]
+        branch_c_coeffs: Dict[str, float] = {"intercept": float(self.w_C[0])}
+        for fname, coef in zip(PHYSICS_FEATURE_NAMES, self.w_C[1:]):
+            c_val = float(coef)
+            branch_c_coeffs[fname] = c_val
+            terms.append(f"{c_val:+.4f}*z({fname})")
+        branch_c_formula = f"ln(1 + {target_name}_C) = " + " ".join(terms)
+
+        return {
+            "target": target_name,
+            "branch_a_power_law": {
+                "formula": branch_a_formula,
+                "prefactor": c0,
+                "log_intercept": float(self.theta_A[0]),
+                "exponents": {"Vc": a_vc, "f": a_f, "ap": a_ap, "tc": a_tc},
+                "ridge_lambda": float(self.branch_a_ridge),
+            },
+            "branch_c_physics_ridge": {
+                "formula": branch_c_formula,
+                "coefficients_standardized": branch_c_coeffs,
+                "ridge_alpha": float(self.alpha),
+            },
+            "local_weighting": {
+                "method": "k-NN inverse-variance weighting",
+                "k_neighbors": int(self.k_neighbors),
+            },
+        }

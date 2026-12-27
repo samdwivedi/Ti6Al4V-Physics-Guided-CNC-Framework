@@ -6,57 +6,52 @@ from pathlib import Path
 from typing import Any, Dict
 
 import numpy as np
-import pandas as pd
 
 from src.data_loader import (
+    REQUIRED_RAW_COLUMNS,
     inspect_workbook_sheets,
     load_primary_dataset,
-    load_sa_sensitivity_dataset,
 )
 from src.utils import compute_sha256, load_configs, resolve_path
 
 
 def validate_dataset(xlsx_path: str | Path | None = None) -> Dict[str, Any]:
-    """Run a comprehensive integrity audit on the source Excel workbook.
+    """Run a comprehensive integrity audit on the authoritative Excel workbook.
 
     Verifies:
       - File SHA-256 checksum
-      - Exact sheet presence and dimensions
-      - 20 experimental runs, 0 missing values, 0 duplicate RunOrders/StdOrders
-      - Exact preservation of VB, Kz, Ra, Rz, Rt, Sz between primary and comparison sheets
-      - Isolation of trend-estimated Sa strictly to Runs 7 and 8
-      - Centre-point repeatability statistics (6 replicates at PtType == 0)
+      - Exact sheet presence, required columns, and dimensions (20 rows x 16 raw columns)
+      - 0 missing values, 0 duplicate RunOrders/StdOrders
+      - Strict positivity of all machining inputs and measured responses
+      - Rotatable CCD composition (8 factorial, 6 axial, 6 centre replicates)
+      - Centre-point repeatability statistics (PtType == 0)
     """
     cfg, _ = load_configs()
     path = resolve_path(xlsx_path or cfg["paths"]["raw_dataset"])
     sha256 = compute_sha256(path)
     sheets = inspect_workbook_sheets(path)
+    primary_sheet = cfg["dataset"]["primary_sheet"]
 
     df = load_primary_dataset(path)
-    df_comp, df_est, df_readme = load_sa_sensitivity_dataset(path)
 
     checks: Dict[str, bool] = {}
+    checks["primary_sheet_present"] = primary_sheet in sheets
+    checks["required_columns_present"] = all(c in df.columns for c in REQUIRED_RAW_COLUMNS)
     checks["expected_row_count_20"] = len(df) == int(cfg["dataset"]["expected_rows"])
-    checks["zero_missing_values_primary"] = int(df.isna().sum().sum()) == 0
+    checks["zero_missing_values"] = int(df.isna().sum().sum()) == 0
     checks["zero_duplicate_run_orders"] = int(df["RunOrder"].duplicated().sum()) == 0
     checks["zero_duplicate_std_orders"] = int(df["StdOrder"].duplicated().sum()) == 0
+    checks["all_inputs_strictly_positive"] = bool(
+        (df[["Vc", "f", "ap", "Time_s"]] > 0).all().all()
+    )
     checks["all_responses_strictly_positive"] = bool(
         (df[["VB", "Kz", "Ra", "Rz", "Rt", "Sa", "Sz"]] > 0).all().all()
     )
-
-    # Traceability: non-Sa columns identical between Original_Data_Unchanged and Sa_Trend_Comparison
-    shared_cols = [
-        "StdOrder", "RunOrder", "PtType", "Blocks",
-        "Speed (m/min)", "Feed (mm/rev)", "DoC (mm)", "Length of Cut (mm)",
-        "Flank Wear (um)", "Crater Wear (um)", "Ra (um)", "Rz (um)", "Rt (um)", "Sa (um)", "Sz (um)",
-    ]
-    max_diff = 0.0
-    for c in shared_cols:
-        max_diff = max(max_diff, float(np.max(np.abs(df[c].astype(float) - df_comp[c].astype(float)))))
-    checks["primary_and_comparison_sheets_exact_match"] = max_diff < 1e-12
-
-    est_runs = df_comp.loc[df_comp["is_sa_estimated"], "RunOrder"].astype(int).tolist()
-    checks["sa_estimates_isolated_to_runs_7_and_8"] = est_runs == [7, 8]
+    checks["ccd_8_6_6_structure"] = (
+        int((df["PtType"] == 1).sum()) == 8
+        and int((df["PtType"] == -1).sum()) == 6
+        and int((df["PtType"] == 0).sum()) == 6
+    )
     checks["sha256_matches_config"] = sha256 == cfg["dataset"]["sha256"]
 
     # Centre-point repeatability (PtType == 0)
@@ -93,17 +88,9 @@ def validate_dataset(xlsx_path: str | Path | None = None) -> Dict[str, Any]:
             "kurtosis": float(s.kurt()),
         }
 
-    # Run 7 and Run 8 audit details
-    run78 = df_comp[df_comp["RunOrder"].isin([7, 8])][
-        [
-            "RunOrder", "StdOrder", "PtType", "Vc", "f", "ap", "Time_s",
-            "VB", "Kz", "Ra", "Rz", "Rt", "Sa_original_measured",
-            "Sa_trend_estimate_NOT_MEASURED", "Sz",
-        ]
-    ].to_dict(orient="records")
-
     return {
         "source_file": str(path.name),
+        "primary_sheet": primary_sheet,
         "sha256": sha256,
         "all_checks_passed": all(checks.values()),
         "checks": checks,
@@ -116,6 +103,4 @@ def validate_dataset(xlsx_path: str | Path | None = None) -> Dict[str, Any]:
         },
         "centre_point_repeatability": cp_stats,
         "descriptive_statistics": descriptive,
-        "run7_run8_investigation": run78,
-        "readme_notes": df_readme.iloc[:, 0].astype(str).tolist(),
     }

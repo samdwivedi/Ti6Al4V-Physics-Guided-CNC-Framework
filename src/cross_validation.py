@@ -128,7 +128,7 @@ def run_loocv_for_target(
     metrics = {m: compute_metrics(y, preds[m], p_features=4) for m in MODEL_NAMES}
 
     # Build fold-level predictions & residuals DataFrame
-    fold_df = pd.DataFrame({"RunOrder": run_orders, "y_true": y})
+    fold_df = pd.DataFrame({"Fold": np.arange(1, n + 1), "RunOrder": run_orders, "y_true": y})
     for m in MODEL_NAMES:
         tag = m.replace(" ", "_").replace("-", "_")
         fold_df[f"pred_{tag}"] = preds[m]
@@ -136,6 +136,31 @@ def run_loocv_for_target(
         fold_df[f"abs_err_{tag}"] = np.abs(preds[m] - y)
 
     return y, preds, metrics, fold_df
+
+
+def build_unified_predictions_table(loocv_results: Dict[str, Any]) -> pd.DataFrame:
+    """Assemble long-format LOOCV predictions across all targets and models."""
+    rows = []
+    for target, payload in loocv_results.items():
+        y_true = payload["y_true"]
+        fold_df = payload["fold_df"]
+        run_orders = fold_df["RunOrder"].values
+        for m in MODEL_NAMES:
+            yp = payload["preds"][m]
+            for idx in range(len(y_true)):
+                err = float(yp[idx] - y_true[idx])
+                rows.append({
+                    "Fold": int(idx + 1),
+                    "RunOrder": int(run_orders[idx]),
+                    "Model": m,
+                    "Target": target,
+                    "Actual": float(y_true[idx]),
+                    "Predicted": float(yp[idx]),
+                    "Residual": err,
+                    "Absolute_Error": abs(err),
+                    "Squared_Error": err ** 2,
+                })
+    return pd.DataFrame(rows)
 
 
 def run_full_loocv(

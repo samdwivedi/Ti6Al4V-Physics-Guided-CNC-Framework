@@ -1,6 +1,18 @@
 {
+  "algorithm": "State-Dependent Actor-Critic PPO with GAE",
+  "hyperparameters": {
+    "n_episodes": 400,
+    "horizon": 12,
+    "inner_epochs": 3,
+    "hidden_dim": 16,
+    "gamma": 0.98,
+    "gae_lambda": 0.96,
+    "clip_eps": 0.2
+  },
+  "checkpoint_saved": "models/ppo_actor_critic.npz",
   "prediction_status": "SURROGATE_PREDICTION_REQUIRES_PHYSICAL_VERIFICATION",
   "physically_verified": false,
+  "surrogate_transition_notice": "State transitions use the trained offline PINN surrogates over the 20-run CCD envelope; physical CNC verification cuts are required prior to shop-floor adoption.",
   "ccd_bounds": {
     "Vc_m_per_min": [
       82.9551792373143,
@@ -28,22 +40,24 @@
     "MRR": 234.375
   },
   "ppo_optimal_compromise_surrogate": {
-    "Vc": 163.751389172624,
-    "N_rpm": 1737.456201665852,
-    "f": 0.15537132475566195,
-    "ap": 1.1375138917262402,
-    "tc": 44.45253286964009,
-    "VB": 78.44949823204998,
-    "Kz": 196.74551619560248,
-    "Ra": 2.3987980432661185,
-    "Rz": 13.6206188053319,
-    "MRR": 482.3489310834079
+    "Vc": 107.89651816736774,
+    "N_rpm": 1144.8176139160712,
+    "f": 0.08052807602985626,
+    "ap": 1.1324390110676212,
+    "tc": 130.1660182848167,
+    "VB": 70.02739459494435,
+    "Kz": 162.8931752536945,
+    "Ra": 1.149117558740896,
+    "Rz": 6.485446121119053,
+    "MRR": 163.99036206319212,
+    "reward": -0.19289615075501254,
+    "critic_value_estimate": -10.113104295518376
   },
   "relative_changes_vs_centre": {
-    "mrr_change_pct": 105.80221059558737,
-    "tc_change_pct": -26.30374646710234,
-    "vb_change_pct": 16.89268379439759,
-    "ra_change_pct": -3.8364531265904604
+    "mrr_change_pct": -30.030778853038026,
+    "tc_change_pct": 115.79755450644383,
+    "vb_change_pct": 4.343434665693412,
+    "ra_change_pct": -53.93392097628159
   },
   "constraints": {
     "vb_limit_um": 100.0,
@@ -52,6 +66,6 @@
     "vb_constraint_satisfied": true,
     "ra_constraint_satisfied": true
   },
-  "pareto_optimal_count": 392,
+  "pareto_optimal_count": 398,
   "total_candidates_evaluated": 800
 }

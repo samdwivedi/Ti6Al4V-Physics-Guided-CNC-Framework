@@ -1,11 +1,4 @@
-Execution started: 2026-12-27T08:57:54
-Requested stage: all
-[validate] All integrity checks passed: True (SHA-256: c4fd766b7890...)
-[eda/features] Generated physics features CSV, correlation matrices, and 5 EDA/architecture figures (300 DPI).
-[loocv] Completed 20-fold LOOCV across 5 models x 4 targets. Max |RMSE diff vs Report Table 6| = 0.0045.
-[models] Saved trained PINN surrogates (VB, Kz, Ra, Rz) to models/.
-[shap] Exact coalitional SHAP computed for VB, Kz, Ra, Rz. Max additivity error = 1.99e-13.
-[ppo] Optimal surrogate compromise: Vc=163.75 m/min, f=0.1554 mm/rev, ap=1.138 mm -> VB=78.45 um, Ra=2.399 um, MRR=482.3 mm^3/s.
-[advisory] Generated Qwen2.5-7B-Instruct HITL advisory JSON & Markdown brief (G-code disabled).
-[sa_sensitivity] Completed separate Original vs. Trend-Estimated Sa sensitivity workflow.
-Pipeline finished in 21.43 s.
+2026-12-27 10:18:07 | INFO | Starting Ti-6Al-4V Physics-Guided CNC Framework | mode=full | stage=ppo
+2026-12-27 10:18:08 | INFO | [surrogates] Trained & saved PINN checkpoints + PISRE-NF symbolic equations | 0.10s
+2026-12-27 10:18:09 | INFO | [ppo] Actor-Critic PPO (GAE) complete (400 eps) | Vc=107.90, f=0.0805, ap=1.132 -> VB=70.03 um, Ra=1.149 um, MRR=164.0 mm^3/s | 1.85s
+2026-12-27 10:18:09 | INFO | [advisory] HITL advisory generated | mode=deterministic_offline_fallback | G-code=False | 0.00s

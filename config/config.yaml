@@ -6,7 +6,7 @@ project:
   random_seed: 42
 
 paths:
-  raw_dataset: "data/raw/CNC_Final_Dataset_Sa_Trend_Comparison.xlsx"
+  raw_dataset: "data/raw/SAMEER_DWIVEDI_FINAL_DATASET_um.xlsx"
   raw_dataset_alias: "data/raw/original_dataset.xlsx"
   processed_dir: "data/processed"
   results_dir: "results"
@@ -16,15 +16,13 @@ paths:
   shap_dir: "results/shap"
   optimization_dir: "results/optimization"
   reports_dir: "results/reports"
+  logs_dir: "results/logs"
   models_dir: "models"
 
 dataset:
-  primary_sheet: "Original_Data_Unchanged"
-  comparison_sheet: "Sa_Trend_Comparison"
-  estimates_sheet: "Run7_Run8_Estimates"
-  readme_sheet: "Read_Me"
+  primary_sheet: "Sheet1"
   expected_rows: 20
-  sha256: "c4fd766b78901b80a2714634f306490579fac46f1fc45a69fa9b682182cb6874"
+  sha256: "c8ccc240e665ae0b9b83696d374c54dd919b0a9737ab52cc365cc315929e35f8"
   primary_targets: ["VB", "Kz", "Ra", "Rz"]
   additional_targets: ["Rt", "Sa", "Sz"]
   raw_features: ["Vc", "f", "ap", "Time_s"]

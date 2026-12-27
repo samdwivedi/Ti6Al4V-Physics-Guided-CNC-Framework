@@ -1,0 +1,5 @@
+2026-12-27 10:18:07 | INFO | Starting Ti-6Al-4V Physics-Guided CNC Framework | mode=full | stage=ppo
+2026-12-27 10:18:08 | INFO | [surrogates] Trained & saved PINN checkpoints + PISRE-NF symbolic equations | 0.10s
+2026-12-27 10:18:09 | INFO | [ppo] Actor-Critic PPO (GAE) complete (400 eps) | Vc=107.90, f=0.0805, ap=1.132 -> VB=70.03 um, Ra=1.149 um, MRR=164.0 mm^3/s | 1.85s
+2026-12-27 10:18:09 | INFO | [advisory] HITL advisory generated | mode=deterministic_offline_fallback | G-code=False | 0.00s
+2026-12-27 10:18:09 | INFO | Pipeline completed successfully in 2.00s

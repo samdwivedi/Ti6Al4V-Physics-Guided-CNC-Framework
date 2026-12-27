@@ -1,5 +1,7 @@
 {
   "model": "Qwen2.5-7B-Instruct (deterministic-offline-fallback)",
+  "inference_mode": "deterministic_offline_fallback",
+  "live_llm_invoked": false,
   "decoding_config": {
     "temperature": 0.2,
     "top_p": 0.9,
@@ -9,22 +11,24 @@
   "human_approval_required": true,
   "operator_decision": "PENDING_HUMAN_REVIEW",
   "cnc_gcode_generated": false,
-  "advisory_text": "Status Assessment (Surrogate Prediction \u2014 Requires Physical Verification): At the PPO-recommended setting (Vc = 163.75 m/min, N = 1737.5 rpm, f = 0.1554 mm/rev, ap = 1.138 mm, tc = 44.5 s), predicted flank wear is VB = 78.45 um (26.1% of the 300 um ISO 3685 limit), crater wear is Kz = 196.75 um, surface roughness is Ra = 2.399 um, and Rz = 13.621 um.\n\nPhysical Drivers (Exact Coalitional SHAP): Flank wear (VB) is primarily governed by ap (mean |SHAP| = 4.514 um), crater wear (Kz) by tc (5.693 um), and surface roughness (Ra) by ap (0.268 um).\n\nTrade-Off & Action: Relative to the CCD centre-point baseline, this surrogate setting changes MRR to 482.3 mm^3/s (+105.8%) and pass duration by -26.3% while staying within target wear (<= 100 um) and roughness (<= 2.5 um) constraints.\n\nConstraint Warnings: None \u2014 all surrogate predictions lie within target and ISO 3685 bounds.\n\nOperator Confirmation Required: [Accept] / [Modify] / [Reject] before any manual CNC parameter adjustment. Automated G-code generation is strictly disabled.",
+  "advisory_text": "Status Assessment (Surrogate Prediction \u2014 Requires Physical Verification): At the PPO-recommended setting (Vc = 107.90 m/min, N = 1144.8 rpm, f = 0.0805 mm/rev, ap = 1.132 mm, tc = 130.2 s), predicted flank wear is VB = 70.03 um (23.3% of the 300 um ISO 3685 limit), crater wear is Kz = 162.89 um, surface roughness is Ra = 1.149 um, and Rz = 6.485 um.\n\nPhysical Drivers (Exact Coalitional SHAP): Flank wear (VB) is primarily governed by ap (mean |SHAP| = 4.514 um), crater wear (Kz) by tc (5.693 um), and surface roughness (Ra) by ap (0.268 um).\n\nTrade-Off & Action: Relative to the CCD centre-point baseline, this surrogate setting changes MRR to 164.0 mm^3/s (-30.0%) and pass duration by +115.8% while evaluating target wear (<= 100 um) and roughness (<= 2.5 um) constraints.\n\nConstraint Warnings: None \u2014 all surrogate predictions lie within target and ISO 3685 bounds.\n\nOperator Confirmation Required: [Accept] / [Modify] / [Reject] before any manual CNC parameter adjustment. Automated G-code generation is strictly disabled.\n\nExecution Notice: Generated via deterministic offline template fallback (no live Qwen2.5-7B-Instruct inference server configured via QWEN_API_BASE_URL).",
   "input_payload": {
     "schema_version": "1.0",
     "prediction_status": "SURROGATE_PREDICTION_REQUIRES_PHYSICAL_VERIFICATION",
     "physically_verified": false,
     "ppo_recommendation": {
-      "Vc": 163.751389172624,
-      "N_rpm": 1737.456201665852,
-      "f": 0.15537132475566195,
-      "ap": 1.1375138917262402,
-      "tc": 44.45253286964009,
-      "VB": 78.44949823204998,
-      "Kz": 196.74551619560248,
-      "Ra": 2.3987980432661185,
-      "Rz": 13.6206188053319,
-      "MRR": 482.3489310834079
+      "Vc": 107.89651816736774,
+      "N_rpm": 1144.8176139160712,
+      "f": 0.08052807602985626,
+      "ap": 1.1324390110676212,
+      "tc": 130.1660182848167,
+      "VB": 70.02739459494435,
+      "Kz": 162.8931752536945,
+      "Ra": 1.149117558740896,
+      "Rz": 6.485446121119053,
+      "MRR": 163.99036206319212,
+      "reward": -0.19289615075501254,
+      "critic_value_estimate": -10.113104295518376
     },
     "ccd_centre_baseline": {
       "Vc": 125.0,
@@ -39,10 +43,10 @@
       "MRR": 234.375
     },
     "relative_changes_vs_centre": {
-      "mrr_change_pct": 105.80221059558737,
-      "tc_change_pct": -26.30374646710234,
-      "vb_change_pct": 16.89268379439759,
-      "ra_change_pct": -3.8364531265904604
+      "mrr_change_pct": -30.030778853038026,
+      "tc_change_pct": 115.79755450644383,
+      "vb_change_pct": 4.343434665693412,
+      "ra_change_pct": -53.93392097628159
     },
     "constraints": {
       "vb_limit_um": 100.0,

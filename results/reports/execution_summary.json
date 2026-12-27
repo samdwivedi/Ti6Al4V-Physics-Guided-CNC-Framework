@@ -1,0 +1,11 @@
+{
+  "timestamp": "2026-12-27T10:18:09",
+  "mode": "full",
+  "stage": "ppo",
+  "stage_timings_seconds": {
+    "surrogates": 0.103,
+    "ppo": 1.852,
+    "advisory": 0.004,
+    "total_seconds": 1.997
+  }
+}

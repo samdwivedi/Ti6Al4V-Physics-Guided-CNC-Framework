@@ -1,0 +1,138 @@
+{
+  "VB": {
+    "target": "VB",
+    "branch_a_power_law": {
+      "formula": "VB_A = 172.6205 * Vc^(-0.0685) * f^(+0.0114) * ap^(+0.3668) * tc^(-0.1343)",
+      "prefactor": 172.6205083877707,
+      "log_intercept": 5.151095591913873,
+      "exponents": {
+        "Vc": -0.06852244671564256,
+        "f": 0.01143589992017845,
+        "ap": 0.3668383430737713,
+        "tc": -0.13430300949525587
+      },
+      "ridge_lambda": 0.5
+    },
+    "branch_c_physics_ridge": {
+      "formula": "ln(1 + VB_C) = +4.1269 +0.0065*z(Vc) -0.0631*z(f) +0.0440*z(ap) -0.2009*z(tc) -0.0198*z(Ra_th) +0.2183*z(A_chip) -0.1819*z(I_Vf) -0.0600*z(MRR_idx)",
+      "coefficients_standardized": {
+        "intercept": 4.126904494137616,
+        "Vc": 0.006502804283223905,
+        "f": -0.06307456783558298,
+        "ap": 0.0440290652239983,
+        "tc": -0.20094211583349356,
+        "Ra_th": -0.019819834077868213,
+        "A_chip": 0.21831536693748718,
+        "I_Vf": -0.18185330075491435,
+        "MRR_idx": -0.059999405870938806
+      },
+      "ridge_alpha": 1.5
+    },
+    "local_weighting": {
+      "method": "k-NN inverse-variance weighting",
+      "k_neighbors": 5
+    }
+  },
+  "Kz": {
+    "target": "Kz",
+    "branch_a_power_law": {
+      "formula": "Kz_A = 411.5323 * Vc^(-0.0072) * f^(+0.0493) * ap^(+0.1045) * tc^(-0.1636)",
+      "prefactor": 411.53230664929305,
+      "log_intercept": 6.01988752651122,
+      "exponents": {
+        "Vc": -0.007152326122894718,
+        "f": 0.04926117411893625,
+        "ap": 0.104533510740368,
+        "tc": -0.16360202815527297
+      },
+      "ridge_lambda": 0.5
+    },
+    "branch_c_physics_ridge": {
+      "formula": "ln(1 + Kz_C) = +5.1690 +0.0190*z(Vc) +0.0079*z(f) +0.0557*z(ap) -0.1549*z(tc) +0.0224*z(Ra_th) +0.0339*z(A_chip) -0.1037*z(I_Vf) -0.0510*z(MRR_idx)",
+      "coefficients_standardized": {
+        "intercept": 5.168951209291373,
+        "Vc": 0.01902688788338402,
+        "f": 0.00789411030322046,
+        "ap": 0.05571345836262781,
+        "tc": -0.1548870907240117,
+        "Ra_th": 0.022375576658690412,
+        "A_chip": 0.03391175253016385,
+        "I_Vf": -0.10372775695401103,
+        "MRR_idx": -0.05099312056167073
+      },
+      "ridge_alpha": 1.5
+    },
+    "local_weighting": {
+      "method": "k-NN inverse-variance weighting",
+      "k_neighbors": 5
+    }
+  },
+  "Ra": {
+    "target": "Ra",
+    "branch_a_power_law": {
+      "formula": "Ra_A = 18.7859 * Vc^(+0.0638) * f^(+0.4912) * ap^(-0.5143) * tc^(-0.4072)",
+      "prefactor": 18.785911695835544,
+      "log_intercept": 2.933107211030857,
+      "exponents": {
+        "Vc": 0.06380469202684937,
+        "f": 0.4911625212012147,
+        "ap": -0.514272591498087,
+        "tc": -0.4072336578785311
+      },
+      "ridge_lambda": 0.5
+    },
+    "branch_c_physics_ridge": {
+      "formula": "ln(1 + Ra_C) = +1.1897 +0.0001*z(Vc) +0.0651*z(f) -0.1564*z(ap) +0.0604*z(tc) +0.0469*z(Ra_th) +0.0095*z(A_chip) +0.0684*z(I_Vf) +0.0822*z(MRR_idx)",
+      "coefficients_standardized": {
+        "intercept": 1.189695031634694,
+        "Vc": 0.00011518665930066412,
+        "f": 0.06507990843528802,
+        "ap": -0.1563877631073424,
+        "tc": 0.060383176220090706,
+        "Ra_th": 0.04688852766552783,
+        "A_chip": 0.009532529633616914,
+        "I_Vf": 0.06836393175232053,
+        "MRR_idx": 0.08215594539695376
+      },
+      "ridge_alpha": 1.5
+    },
+    "local_weighting": {
+      "method": "k-NN inverse-variance weighting",
+      "k_neighbors": 5
+    }
+  },
+  "Rz": {
+    "target": "Rz",
+    "branch_a_power_law": {
+      "formula": "Rz_A = 100.0773 * Vc^(+0.0739) * f^(+0.5081) * ap^(-0.5292) * tc^(-0.3985)",
+      "prefactor": 100.0772774480651,
+      "log_intercept": 4.605942662032283,
+      "exponents": {
+        "Vc": 0.07389930807874708,
+        "f": 0.508113202801819,
+        "ap": -0.5292109508767704,
+        "tc": -0.3985255803430456
+      },
+      "ridge_lambda": 0.5
+    },
+    "branch_c_physics_ridge": {
+      "formula": "ln(1 + Rz_C) = +2.5781 +0.0389*z(Vc) +0.0982*z(f) -0.2384*z(ap) +0.0631*z(tc) +0.1210*z(Ra_th) -0.0066*z(A_chip) +0.0266*z(I_Vf) +0.1348*z(MRR_idx)",
+      "coefficients_standardized": {
+        "intercept": 2.578140392424806,
+        "Vc": 0.03885645584222354,
+        "f": 0.09821143320101663,
+        "ap": -0.2383907753506311,
+        "tc": 0.06308483812121966,
+        "Ra_th": 0.12099551282568667,
+        "A_chip": -0.006575561449124022,
+        "I_Vf": 0.026558865871438395,
+        "MRR_idx": 0.13475753682751868
+      },
+      "ridge_alpha": 1.5
+    },
+    "local_weighting": {
+      "method": "k-NN inverse-variance weighting",
+      "k_neighbors": 5
+    }
+  }
+}

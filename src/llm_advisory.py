@@ -7,8 +7,8 @@ Governance & Safety Contract (Report Section 4.6):
   - Enforces mandatory human machinist approval ([Accept] / [Modify] / [Reject]).
   - NEVER generates, emits, or executes CNC G-code.
   - Supports connecting to a local/OpenAI-compatible Qwen2.5-7B-Instruct endpoint when
-    configured via environment variable (`QWEN_API_BASE_URL`), with a deterministic
-    offline template generator so the full pipeline remains 100% reproducible without GPU/API keys.
+    configured via environment variable (`QWEN_API_BASE_URL`), with an explicitly labeled
+    deterministic offline fallback so the pipeline remains reproducible without GPU/API keys.
 """
 
 from __future__ import annotations
@@ -89,7 +89,7 @@ def _check_constraint_warnings(payload: Dict[str, Any]) -> List[str]:
 
 
 def generate_deterministic_advisory(payload: Dict[str, Any]) -> Dict[str, Any]:
-    """Generate a deterministic, audit-safe operator brief from the structured JSON payload."""
+    """Generate a deterministic, audit-safe operator brief when no live Qwen endpoint is configured."""
     rec = payload["ppo_recommendation"]
     rel = payload["relative_changes_vs_centre"]
     c = payload["constraints"]
@@ -119,7 +119,7 @@ def generate_deterministic_advisory(payload: Dict[str, Any]) -> Dict[str, Any]:
     tradeoff_line = (
         f"Trade-Off & Action: Relative to the CCD centre-point baseline, this surrogate setting "
         f"changes MRR to {rec['MRR']:.1f} mm^3/s ({rel['mrr_change_pct']:+.1f}%) and pass duration "
-        f"by {rel['tc_change_pct']:+.1f}% while staying within target wear (<= {c['vb_limit_um']:.0f} um) "
+        f"by {rel['tc_change_pct']:+.1f}% while evaluating target wear (<= {c['vb_limit_um']:.0f} um) "
         f"and roughness (<= {c['ra_limit_um']:.1f} um) constraints."
     )
     warn_line = (
@@ -131,15 +131,21 @@ def generate_deterministic_advisory(payload: Dict[str, Any]) -> Dict[str, Any]:
         "Operator Confirmation Required: [Accept] / [Modify] / [Reject] before any manual CNC "
         "parameter adjustment. Automated G-code generation is strictly disabled."
     )
+    mode_line = (
+        "Execution Notice: Generated via deterministic offline template fallback "
+        "(no live Qwen2.5-7B-Instruct inference server configured via QWEN_API_BASE_URL)."
+    )
 
     return {
         "model": "Qwen2.5-7B-Instruct (deterministic-offline-fallback)",
+        "inference_mode": "deterministic_offline_fallback",
+        "live_llm_invoked": False,
         "decoding_config": {"temperature": 0.2, "top_p": 0.90, "max_tokens": 300},
         "warnings": warnings,
         "human_approval_required": True,
         "operator_decision": "PENDING_HUMAN_REVIEW",
         "cnc_gcode_generated": False,
-        "advisory_text": "\n\n".join([status_line, shap_line, tradeoff_line, warn_line, gate_line]),
+        "advisory_text": "\n\n".join([status_line, shap_line, tradeoff_line, warn_line, gate_line, mode_line]),
         "input_payload": payload,
     }
 
@@ -179,11 +185,12 @@ def query_qwen_advisory(
         with urllib.request.urlopen(req, timeout=30) as resp:
             data = json.loads(resp.read().decode("utf-8"))
         text = data["choices"][0]["message"]["content"].strip()
-        # Safety invariant: strip or reject any accidental G-code line
         if any(tok in text.upper() for tok in ["G00 ", "G01 ", "G96 ", "M03 "]):
             raise ValueError("Safety violation: G-code token detected in LLM output.")
         return {
             "model": model_name,
+            "inference_mode": "live_endpoint",
+            "live_llm_invoked": True,
             "decoding_config": {"temperature": temperature, "top_p": top_p, "max_tokens": max_tokens},
             "warnings": _check_constraint_warnings(payload),
             "human_approval_required": True,

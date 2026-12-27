@@ -1,19 +1,22 @@
 {
-  "source_file": "CNC_Final_Dataset_Sa_Trend_Comparison.xlsx",
-  "sha256": "c4fd766b78901b80a2714634f306490579fac46f1fc45a69fa9b682182cb6874",
+  "source_file": "SAMEER_DWIVEDI_FINAL_DATASET_um.xlsx",
+  "primary_sheet": "Sheet1",
+  "sha256": "c8ccc240e665ae0b9b83696d374c54dd919b0a9737ab52cc365cc315929e35f8",
   "all_checks_passed": true,
   "checks": {
+    "primary_sheet_present": true,
+    "required_columns_present": true,
     "expected_row_count_20": true,
-    "zero_missing_values_primary": true,
+    "zero_missing_values": true,
     "zero_duplicate_run_orders": true,
     "zero_duplicate_std_orders": true,
+    "all_inputs_strictly_positive": true,
     "all_responses_strictly_positive": true,
-    "primary_and_comparison_sheets_exact_match": true,
-    "sa_estimates_isolated_to_runs_7_and_8": true,
+    "ccd_8_6_6_structure": true,
     "sha256_matches_config": true
   },
   "sheets": {
-    "Original_Data_Unchanged": {
+    "Sheet1": {
       "rows": 20,
       "cols": 16,
       "columns": [
@@ -50,7 +53,7 @@
         "Rt (um)": "float64",
         "Sa (um)": "float64",
         "Sz (um)": "float64",
-        "Time Taken (hh:mm:ss)": "float64"
+        "Time Taken (hh:mm:ss)": "timedelta64[ns]"
       },
       "null_counts": {
         "StdOrder": 0,
@@ -69,105 +72,6 @@
         "Sa (um)": 0,
         "Sz (um)": 0,
         "Time Taken (hh:mm:ss)": 0
-      }
-    },
-    "Sa_Trend_Comparison": {
-      "rows": 20,
-      "cols": 18,
-      "columns": [
-        "StdOrder",
-        "RunOrder",
-        "PtType",
-        "Blocks",
-        "Speed (m/min)",
-        "Feed (mm/rev)",
-        "DoC (mm)",
-        "Length of Cut (mm)",
-        "Flank Wear (um)",
-        "Crater Wear (um)",
-        "Ra (um)",
-        "Rz (um)",
-        "Rt (um)",
-        "Sa (um)",
-        "Sz (um)",
-        "Time Taken (hh:mm:ss)",
-        "Sa_original_measured (um)",
-        "Sa_trend_estimate_NOT_MEASURED (um)"
-      ],
-      "dtypes": {
-        "StdOrder": "int64",
-        "RunOrder": "int64",
-        "PtType": "int64",
-        "Blocks": "int64",
-        "Speed (m/min)": "float64",
-        "Feed (mm/rev)": "float64",
-        "DoC (mm)": "float64",
-        "Length of Cut (mm)": "int64",
-        "Flank Wear (um)": "float64",
-        "Crater Wear (um)": "float64",
-        "Ra (um)": "float64",
-        "Rz (um)": "float64",
-        "Rt (um)": "float64",
-        "Sa (um)": "float64",
-        "Sz (um)": "float64",
-        "Time Taken (hh:mm:ss)": "float64",
-        "Sa_original_measured (um)": "float64",
-        "Sa_trend_estimate_NOT_MEASURED (um)": "float64"
-      },
-      "null_counts": {
-        "StdOrder": 0,
-        "RunOrder": 0,
-        "PtType": 0,
-        "Blocks": 0,
-        "Speed (m/min)": 0,
-        "Feed (mm/rev)": 0,
-        "DoC (mm)": 0,
-        "Length of Cut (mm)": 0,
-        "Flank Wear (um)": 0,
-        "Crater Wear (um)": 0,
-        "Ra (um)": 0,
-        "Rz (um)": 0,
-        "Rt (um)": 0,
-        "Sa (um)": 0,
-        "Sz (um)": 0,
-        "Time Taken (hh:mm:ss)": 0,
-        "Sa_original_measured (um)": 0,
-        "Sa_trend_estimate_NOT_MEASURED (um)": 0
-      }
-    },
-    "Run7_Run8_Estimates": {
-      "rows": 2,
-      "cols": 4,
-      "columns": [
-        "Run",
-        "Original Sa measured (um)",
-        "Trend estimate NOT measured (um)",
-        "Estimation method"
-      ],
-      "dtypes": {
-        "Run": "object",
-        "Original Sa measured (um)": "float64",
-        "Trend estimate NOT measured (um)": "float64",
-        "Estimation method": "object"
-      },
-      "null_counts": {
-        "Run": 0,
-        "Original Sa measured (um)": 0,
-        "Trend estimate NOT measured (um)": 0,
-        "Estimation method": 0
-      }
-    },
-    "Read_Me": {
-      "rows": 5,
-      "cols": 1,
-      "columns": [
-        "Important"
-      ],
-      "dtypes": {
-        "Important": "object"
-      },
-      "null_counts": {
-        "Important": 0
       }
     }
   },
@@ -220,11 +124,11 @@
     },
     "Sa": {
       "n": 6,
-      "mean": 4.194666666666667,
-      "sd": 7.796214662685133,
-      "cv_pct": 185.8601715516163,
+      "mean": 1.0130000000000001,
+      "sd": 0.24128489384957358,
+      "cv_pct": 23.818844407657803,
       "min": 0.76,
-      "max": 20.101
+      "max": 1.434
     },
     "Sz": {
       "n": 6,
@@ -347,14 +251,14 @@
       "kurtosis": 0.9517331485246263
     },
     "Sa": {
-      "mean": 2.0466999999999995,
-      "median": 1.0285,
-      "sd": 4.304433908620761,
-      "cv_pct": 210.31093509653402,
+      "mean": 0.9558500000000001,
+      "median": 1.0154999999999998,
+      "sd": 0.28073742648884376,
+      "cv_pct": 29.370447924762644,
       "min": 0.386,
-      "max": 20.101,
-      "skew": 4.297660114202002,
-      "kurtosis": 18.8284642301493
+      "max": 1.434,
+      "skew": -0.3721180512527889,
+      "kurtosis": -0.4372044614413433
     },
     "Sz": {
       "mean": 58.19635000000001,
@@ -366,48 +270,5 @@
       "skew": 1.2417994344165204,
       "kurtosis": 2.1613316242812406
     }
-  },
-  "run7_run8_investigation": [
-    {
-      "RunOrder": 7,
-      "StdOrder": 17,
-      "PtType": 0,
-      "Vc": 125.0,
-      "f": 0.15,
-      "ap": 0.75,
-      "Time_s": 65.0,
-      "VB": 68.673,
-      "Kz": 180.827,
-      "Ra": 0.359,
-      "Rz": 1.841,
-      "Rt": 3.281,
-      "Sa_original_measured": 20.101,
-      "Sa_trend_estimate_NOT_MEASURED": 1.011,
-      "Sz": 78.271
-    },
-    {
-      "RunOrder": 8,
-      "StdOrder": 5,
-      "PtType": 1,
-      "Vc": 100.0,
-      "f": 0.1,
-      "ap": 1.0,
-      "Time_s": 121.0,
-      "VB": 44.945,
-      "Kz": 140.466,
-      "Ra": 0.249,
-      "Rz": 1.318,
-      "Rt": 2.214,
-      "Sa_original_measured": 3.75,
-      "Sa_trend_estimate_NOT_MEASURED": 1.023,
-      "Sz": 33.258
-    }
-  ],
-  "readme_notes": [
-    "This workbook is a comparison/what-if analysis copy, not a replacement experimental dataset.",
-    "The Original_Data_Unchanged sheet preserves every value from the uploaded final workbook.",
-    "Only the separate trend-estimate column changes Sa for Runs 7 and 8.",
-    "Trend estimates are model-derived estimates, not microscope measurements. Do not report them as experimental observations.",
-    "Use the original measured values for the primary scientific analysis unless a documented measurement/transcription error is independently confirmed."
-  ]
+  }
 }
