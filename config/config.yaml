@@ -1,0 +1,46 @@
+project:
+  name: "A Physics-Guided Intelligent Framework for Multi-Response Prediction and Adaptive Optimization in CNC Turning of Ti-6Al-4V"
+  author: "Sameer Dwivedi (123ME0004)"
+  supervisor: "Dr. Akhtar Khan"
+  institution: "Department of Mechanical Engineering, IIITDM Kurnool"
+  random_seed: 42
+
+paths:
+  raw_dataset: "data/raw/CNC_Final_Dataset_Sa_Trend_Comparison.xlsx"
+  raw_dataset_alias: "data/raw/original_dataset.xlsx"
+  processed_dir: "data/processed"
+  results_dir: "results"
+  metrics_dir: "results/metrics"
+  predictions_dir: "results/predictions"
+  figures_dir: "results/figures"
+  shap_dir: "results/shap"
+  optimization_dir: "results/optimization"
+  reports_dir: "results/reports"
+  models_dir: "models"
+
+dataset:
+  primary_sheet: "Original_Data_Unchanged"
+  comparison_sheet: "Sa_Trend_Comparison"
+  estimates_sheet: "Run7_Run8_Estimates"
+  readme_sheet: "Read_Me"
+  expected_rows: 20
+  sha256: "c4fd766b78901b80a2714634f306490579fac46f1fc45a69fa9b682182cb6874"
+  primary_targets: ["VB", "Kz", "Ra", "Rz"]
+  additional_targets: ["Rt", "Sa", "Sz"]
+  raw_features: ["Vc", "f", "ap", "Time_s"]
+
+experimental_setup:
+  material: "Ti-6Al-4V (Grade 5 Titanium Alloy)"
+  process: "Dry CNC Turning"
+  controller: "Siemens SINUMERIK 828D"
+  insert: "TNMG160408 Cemented Carbide"
+  workpiece_diameter_mm: 30.0
+  workpiece_total_length_mm: 300.0
+  cutting_length_mm: 200.0
+  nose_radius_mm: 0.8
+  measurement_equipment: "Olympus Optical Microscope"
+  ccd_alpha: 1.681792830507429
+
+visualization:
+  dpi: 300
+  font_family: "serif"

@@ -1,0 +1,57 @@
+{
+  "prediction_status": "SURROGATE_PREDICTION_REQUIRES_PHYSICAL_VERIFICATION",
+  "physically_verified": false,
+  "ccd_bounds": {
+    "Vc_m_per_min": [
+      82.9551792373143,
+      167.044820762686
+    ],
+    "f_mm_per_rev": [
+      0.0659103584746286,
+      0.234089641525371
+    ],
+    "ap_mm": [
+      0.329551792373143,
+      1.17044820762686
+    ]
+  },
+  "ccd_centre_baseline_surrogate": {
+    "Vc": 125.0,
+    "N_rpm": 1326.2911924324612,
+    "f": 0.15,
+    "ap": 0.75,
+    "tc": 60.31857894892403,
+    "VB": 67.11241087597467,
+    "Kz": 181.00212271457107,
+    "Ra": 2.4944983013406477,
+    "Rz": 14.230062003434123,
+    "MRR": 234.375
+  },
+  "ppo_optimal_compromise_surrogate": {
+    "Vc": 163.751389172624,
+    "N_rpm": 1737.456201665852,
+    "f": 0.15537132475566195,
+    "ap": 1.1375138917262402,
+    "tc": 44.45253286964009,
+    "VB": 78.44949823204998,
+    "Kz": 196.74551619560248,
+    "Ra": 2.3987980432661185,
+    "Rz": 13.6206188053319,
+    "MRR": 482.3489310834079
+  },
+  "relative_changes_vs_centre": {
+    "mrr_change_pct": 105.80221059558737,
+    "tc_change_pct": -26.30374646710234,
+    "vb_change_pct": 16.89268379439759,
+    "ra_change_pct": -3.8364531265904604
+  },
+  "constraints": {
+    "vb_limit_um": 100.0,
+    "ra_limit_um": 2.5,
+    "iso_3685_vb_limit_um": 300.0,
+    "vb_constraint_satisfied": true,
+    "ra_constraint_satisfied": true
+  },
+  "pareto_optimal_count": 392,
+  "total_candidates_evaluated": 800
+}

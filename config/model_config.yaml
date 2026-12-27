@@ -1,0 +1,68 @@
+models:
+  SVR:
+    kernel: "rbf"
+    C: 5.0
+    gamma: 0.25
+    epsilon: 0.1
+    solver: "BFGS"
+    maxiter: 200
+
+  RandomForest:
+    n_estimators: 60
+    max_depth: 4
+    min_samples_leaf: 2
+    base_seed: 42
+
+  LSBoost:
+    n_estimators: 45
+    learning_rate: 0.08
+    max_depth: 2
+    min_samples_leaf: 2
+    base_seed: 42
+
+  PISRE_NF:
+    alpha: 1.5
+    branch_a_ridge: 0.5
+    k_neighbors: 5
+
+  PINN:
+    hidden: 6
+    lambda_phys: 0.8
+    lambda_c: 0.4
+    l2: 0.35
+    backbone_ridge: 0.8
+    n_collocation: 30
+    delta_ap: 0.05
+    delta_f: 0.01
+    residual_clip: 0.8
+    maxiter: 200
+    base_seed: 42
+
+ppo:
+  seed: 42
+  n_episodes: 400
+  batch_size: 12
+  inner_epochs: 3
+  lr_mu: 0.07
+  lr_std: 0.02
+  clip_eps: 0.2
+  w_vb: 0.45
+  w_ra: 0.35
+  w_mrr: 0.20
+  vb_ref: 170.0
+  ra_ref: 5.5
+  mrr_ref: 500.0
+  vb_limit_um: 100.0
+  ra_limit_um: 2.5
+  iso_3685_vb_limit_um: 300.0
+  penalty_c1: 1.5
+  penalty_c2: 1.5
+  pareto_samples: 800
+
+llm_advisory:
+  model_name: "Qwen2.5-7B-Instruct"
+  temperature: 0.2
+  top_p: 0.90
+  max_tokens: 300
+  human_approval_required: true
+  allow_gcode_generation: false
